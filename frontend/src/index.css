@@ -1,0 +1,22 @@
+@import "./design/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    background-color: var(--ff-bg);
+    color: var(--ff-ink);
+    font-family: var(--ff-font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--ff-font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ff-accent);
+    outline-offset: 2px;
+  }
+}
