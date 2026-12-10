@@ -6,6 +6,7 @@ from .views import (
     AISettingsTestView,
     AISettingsView,
     ChangePasswordView,
+    DemoLoginView,
     LoginView,
     PasswordResetConfirmView,
     PasswordResetRequestView,
@@ -17,6 +18,7 @@ from .views import (
 urlpatterns = [
     path("auth/register", RegisterView.as_view(), name="auth-register"),
     path("auth/login", LoginView.as_view(), name="auth-login"),
+    path("auth/demo-login", DemoLoginView.as_view(), name="auth-demo-login"),
     path("auth/password-reset", PasswordResetRequestView.as_view(), name="auth-password-reset"),
     path(
         "auth/password-reset/confirm",

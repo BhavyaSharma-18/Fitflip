@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Sparkles } from "lucide-react";
 import { Button, FormField } from "../../components";
 import { strings } from "../../content/strings";
 import { apiRequest } from "../../api/client";
@@ -13,6 +14,7 @@ export function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -29,6 +31,22 @@ export function LoginPage() {
       setError(err.message || strings.auth.genericError);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleDemoLogin = async () => {
+    setError("");
+    setDemoLoading(true);
+    try {
+      const payload = await apiRequest("auth/demo-login", {
+        method: "POST",
+      });
+      login(payload);
+      navigate("/");
+    } catch (err) {
+      setError(err.message || strings.auth.genericError);
+    } finally {
+      setDemoLoading(false);
     }
   };
 
@@ -74,10 +92,24 @@ export function LoginPage() {
           </Link>
         </div>
 
-        <Button type="submit" loading={loading} className="w-full">
+        <Button type="submit" loading={loading} disabled={demoLoading} className="w-full">
           {strings.auth.signInBtn}
         </Button>
       </form>
+
+      <div className="flex flex-col gap-2 pt-3 border-t border-border">
+        <Button
+          variant="secondary"
+          onClick={handleDemoLogin}
+          loading={demoLoading}
+          disabled={loading}
+          className="w-full"
+        >
+          <Sparkles className="w-4 h-4 text-accent" aria-hidden="true" />
+          {strings.auth.tryDemoBtn}
+        </Button>
+        <p className="text-xs text-center text-muted">{strings.auth.demoHint}</p>
+      </div>
 
       <p className="text-sm text-center text-muted pt-2 border-t border-border">
         {strings.auth.noAccountPrompt}{" "}

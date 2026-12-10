@@ -29,6 +29,8 @@ export const strings = {
     cityPlaceholder: "e.g. Bengaluru",
     newPasswordLabel: "New password",
     signInBtn: "Sign in",
+    tryDemoBtn: "Continue with Demo Account",
+    demoHint: "Pre-loaded with 9 garments, wear history, and offline AI tagging.",
     registerBtn: "Create account",
     sendResetBtn: "Send reset link",
     confirmResetBtn: "Update password",

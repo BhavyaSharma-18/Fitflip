@@ -194,3 +194,35 @@ class TestAuthTC03PasswordReset:
             format="json",
         )
         assert resp.status_code == 400
+
+
+@pytest.mark.django_db
+class TestDemoAccount:
+    """Demo login seeds wardrobe, AI settings, outfits, and history idempotently."""
+
+    def test_demo_login_seeds_full_working_account(self, api_client):
+        resp = api_client.post("/api/auth/demo-login")
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["user"]["email"] == "demo@fitflip.local"
+        assert data["user"]["has_ai_key"] is True
+
+        api_client.credentials(HTTP_AUTHORIZATION=f"Bearer {data['access']}")
+
+        clothes = api_client.get("/api/clothes")
+        assert clothes.status_code == 200
+        assert len(clothes.json()) == 9
+
+        recs = api_client.get("/api/outfits/recommend?occasion=Casual&weather=warm")
+        assert recs.status_code == 200
+        assert len(recs.json()["outfits"]) >= 3
+
+        insights = api_client.get("/api/history/insights")
+        assert insights.status_code == 200
+        assert insights.json()["total_items"] == 9
+        assert insights.json()["utilisation_pct"] > 0
+
+        # Idempotent second call
+        resp2 = APIClient().post("/api/auth/demo-login")
+        assert resp2.status_code == 200
+        assert len(api_client.get("/api/clothes").json()) == 9

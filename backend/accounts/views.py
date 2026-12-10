@@ -27,6 +27,7 @@ from .services import (
     export_user_data,
     get_ai_settings,
     get_profile,
+    issue_tokens_for_user,
     register_user,
     request_password_reset,
     test_ai_settings,
@@ -66,6 +67,17 @@ class LoginView(APIView):
         except AuthenticationFailedError as exc:
             return Response({"detail": str(exc)}, status=status.HTTP_401_UNAUTHORIZED)
         return Response(payload, status=status.HTTP_200_OK)
+
+
+class DemoLoginView(APIView):
+    permission_classes = [AllowAny]
+
+    @extend_schema(responses={200: dict})
+    def post(self, request):
+        from .demo import seed_demo_account
+
+        user = seed_demo_account()
+        return Response(issue_tokens_for_user(user), status=status.HTTP_200_OK)
 
 
 class PasswordResetRequestView(APIView):
