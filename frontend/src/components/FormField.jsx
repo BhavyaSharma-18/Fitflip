@@ -29,7 +29,7 @@ export function FormField({
           required={required}
           aria-invalid={Boolean(error)}
           aria-describedby={[errorId, helperId].filter(Boolean).join(" ") || undefined}
-          className={`min-h-[44px] w-full px-3.5 py-2.5 rounded-control bg-surface text-ink border text-sm placeholder:text-muted transition-colors duration-fast ${
+          className={`min-h-[44px] w-full px-3.5 py-2.5 rounded-control bg-white/70 dark:bg-white/10 backdrop-blur-md text-ink border text-sm placeholder:text-muted transition-colors duration-fast ${
             error ? "border-danger" : "border-border focus:border-accent"
           }`}
           {...inputProps}

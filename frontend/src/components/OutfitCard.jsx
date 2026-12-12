@@ -1,5 +1,10 @@
 import React from "react";
 import { Bookmark, Check, ThumbsDown, ThumbsUp } from "lucide-react";
+import {
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassButtonGroupSeparator,
+} from "@/components/liquid-glass";
 import { Card } from "./Card";
 import { Button } from "./Button";
 
@@ -11,6 +16,8 @@ export function OutfitCard({
   onMarkWorn,
   busy = false,
 }) {
+  const hasSecondaryActions = Boolean(onLike || onDislike || onSave);
+
   return (
     <Card className="flex flex-col gap-4">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -37,24 +44,34 @@ export function OutfitCard({
       ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border">
-        <div className="flex items-center gap-2">
-          {onLike ? (
-            <Button variant="ghost" onClick={onLike} disabled={busy} aria-label="Like outfit">
-              <ThumbsUp className="w-4 h-4" aria-hidden="true" />
-            </Button>
-          ) : null}
-          {onDislike ? (
-            <Button variant="ghost" onClick={onDislike} disabled={busy} aria-label="Dislike outfit">
-              <ThumbsDown className="w-4 h-4" aria-hidden="true" />
-            </Button>
-          ) : null}
-          {onSave ? (
-            <Button variant="secondary" onClick={onSave} disabled={busy}>
-              <Bookmark className="w-4 h-4" aria-hidden="true" />
-              Save
-            </Button>
-          ) : null}
-        </div>
+        {hasSecondaryActions ? (
+          <GlassButtonGroup
+            aria-label="Outfit actions"
+            size="lg"
+            material="clear"
+            disabled={busy}
+          >
+            {onLike ? (
+              <GlassButtonGroupItem onClick={onLike} aria-label="Like outfit">
+                <ThumbsUp className="w-4 h-4" aria-hidden="true" />
+              </GlassButtonGroupItem>
+            ) : null}
+            {onDislike ? (
+              <GlassButtonGroupItem onClick={onDislike} aria-label="Dislike outfit">
+                <ThumbsDown className="w-4 h-4" aria-hidden="true" />
+              </GlassButtonGroupItem>
+            ) : null}
+            {(onLike || onDislike) && onSave ? <GlassButtonGroupSeparator /> : null}
+            {onSave ? (
+              <GlassButtonGroupItem onClick={onSave} aria-label="Save outfit">
+                <Bookmark className="w-4 h-4" aria-hidden="true" />
+                <span>Save</span>
+              </GlassButtonGroupItem>
+            ) : null}
+          </GlassButtonGroup>
+        ) : (
+          <span />
+        )}
         {onMarkWorn ? (
           <Button variant="primary" onClick={onMarkWorn} disabled={busy}>
             <Check className="w-4 h-4" aria-hidden="true" />

@@ -5,13 +5,13 @@ import { RefreshCw, Shirt, Sparkles } from "lucide-react";
 import {
   Button,
   Card,
-  Chip,
   EmptyState,
   OutfitCard,
   Skeleton,
   Toast,
   WeatherChips,
 } from "../../components";
+import { GlassActionButton, GlassTabs } from "@/components/liquid-glass";
 import { apiRequest } from "../../api/client";
 
 const OCCASIONS = ["Casual", "College", "Office", "Party", "Formal", "Sports"];
@@ -114,29 +114,38 @@ export function RecommendPage() {
           </p>
         </div>
         {outfits.length > 0 ? (
-          <Button variant="secondary" onClick={handleRegenerate}>
-            <RefreshCw className="w-4 h-4" aria-hidden="true" />
+          <GlassActionButton
+            material="tinted"
+            size="lg"
+            className="bg-accent text-accent-contrast"
+            pendingLabel="Refreshing"
+            successLabel="Updated"
+            resetAfter={1200}
+            onAction={async () => {
+              handleRegenerate();
+              await recQuery.refetch();
+            }}
+          >
             Regenerate
-          </Button>
+          </GlassActionButton>
         ) : null}
       </header>
 
-      <Card className="flex flex-col gap-4">
+      <Card className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
           <span className="text-sm font-medium text-ink">Occasion</span>
-          <div className="flex flex-wrap gap-2">
-            {OCCASIONS.map((occ) => (
-              <Chip
-                key={occ}
-                selected={occasion === occ}
-                onClick={() => {
-                  setOccasion(occ);
-                  setExcluded([]);
-                }}
-              >
-                {occ}
-              </Chip>
-            ))}
+          <div className="overflow-x-auto pb-1">
+            <GlassTabs
+              aria-label="Occasion"
+              size="md"
+              value={occasion}
+              onValueChange={(occ) => {
+                setOccasion(occ);
+                setExcluded([]);
+              }}
+              highlightClassName="bg-accent text-accent-contrast"
+              options={OCCASIONS.map((occ) => ({ value: occ, label: occ }))}
+            />
           </div>
         </div>
 

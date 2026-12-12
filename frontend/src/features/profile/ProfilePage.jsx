@@ -12,6 +12,7 @@ import {
   Tabs,
   Toast,
 } from "../../components";
+import { Switch } from "@/components/liquid-glass/controls/Switch";
 import { apiRequest } from "../../api/client";
 import { strings } from "../../content/strings";
 import { useAuth } from "../auth/AuthContext";
@@ -418,17 +419,14 @@ export function ProfilePage() {
       {activeTab === "privacy" ? (
         <div className="flex flex-col gap-4 max-w-xl">
           <Card className="flex flex-col gap-4">
-            <label className="flex items-start gap-3 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={trainingConsent}
-                onChange={(e) => setTrainingConsent(e.target.checked)}
-                className="mt-1 w-4 h-4 accent-accent"
-              />
-              <span className="text-sm text-ink">
-                {strings.profile.trainingConsentLabel}
-              </span>
-            </label>
+            <Switch
+              checked={trainingConsent}
+              onChange={setTrainingConsent}
+              label="Training consent"
+              description={strings.profile.trainingConsentLabel}
+              color="#2563EB"
+              size="md"
+            />
             <div>
               <Button variant="secondary" onClick={handleSaveProfile} loading={savingProfile}>
                 {strings.common.save}

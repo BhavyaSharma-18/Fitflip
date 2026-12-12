@@ -1,14 +1,23 @@
 import React from "react";
+import { GlassButton } from "@/components/liquid-glass";
 
-const VARIANT_CLASSES = {
-  primary:
-    "bg-accent text-accent-contrast hover:opacity-90 border border-transparent",
-  secondary:
-    "bg-surface text-ink border border-border hover:bg-surface-subtle",
-  ghost:
-    "bg-transparent text-ink border border-transparent hover:bg-surface-subtle",
-  danger:
-    "bg-danger text-accent-contrast hover:opacity-90 border border-transparent",
+const VARIANT_CONFIG = {
+  primary: {
+    material: "tinted",
+    className: "bg-accent text-accent-contrast",
+  },
+  secondary: {
+    material: "clear",
+    className: "text-ink",
+  },
+  ghost: {
+    material: "clear",
+    className: "text-ink",
+  },
+  danger: {
+    material: "tinted",
+    className: "bg-danger text-white",
+  },
 };
 
 export function Button({
@@ -17,18 +26,27 @@ export function Button({
   type = "button",
   disabled = false,
   loading = false,
+  size = "lg",
   className = "",
   ...props
 }) {
+  const cfg = VARIANT_CONFIG[variant] || VARIANT_CONFIG.primary;
   return (
-    <button
+    <GlassButton
       type={type}
+      material={cfg.material}
+      size={size}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-control font-medium text-sm transition-opacity duration-fast ease-out disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary} ${className}`}
+      className={`min-h-[44px] ${cfg.className} ${className}`}
       {...props}
     >
-      {loading ? <span className="inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" aria-hidden="true" /> : null}
+      {loading ? (
+        <span
+          className="inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"
+          aria-hidden="true"
+        />
+      ) : null}
       {children}
-    </button>
+    </GlassButton>
   );
 }

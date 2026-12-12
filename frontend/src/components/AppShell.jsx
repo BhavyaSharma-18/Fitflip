@@ -1,93 +1,125 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
-import { LogOut } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { LogOut, Sparkles } from "lucide-react";
+import {
+  GlassBadge,
+  GlassButton,
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassTabs,
+} from "@/components/liquid-glass";
 import { NAV_ITEMS } from "../config/features";
 import { strings } from "../content/strings";
 
 export function AppShell({ user, onSignOut, children }) {
+  const location = useLocation();
+  const navigate = useNavigate();
   const navItems = NAV_ITEMS.filter((item) => item.showInNav);
 
+  const activeItem =
+    navItems.find((item) =>
+      item.path === "/"
+        ? location.pathname === "/"
+        : location.pathname.startsWith(item.path)
+    ) || navItems[0];
+
   return (
-    <div className="min-h-screen bg-bg text-ink flex flex-col md:flex-row">
-      {/* Desktop Side Rail */}
-      <aside
-        aria-label="Primary navigation"
-        className="hidden md:flex md:w-60 md:flex-col md:fixed md:inset-y-0 bg-surface border-r border-border p-4 justify-between"
-      >
-        <div className="flex flex-col gap-6">
-          <div className="px-2 pt-2">
-            <span className="font-display text-2xl font-semibold text-ink tracking-tight">
+    <div className="min-h-screen text-ink flex flex-col">
+      {/* Top Floating Liquid Glass Navigation Bar */}
+      <header className="sticky top-0 z-40 px-4 sm:px-6 pt-3 pb-2">
+        <div className="max-w-[1280px] mx-auto flex items-center justify-between gap-3">
+          {/* Brand + AI Badge */}
+          <button
+            type="button"
+            onClick={() => navigate("/")}
+            className="flex items-center gap-2.5 text-left rounded-full px-2 py-1 hover:opacity-90 transition-opacity"
+          >
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-accent text-accent-contrast shadow-sm">
+              <Sparkles className="w-4 h-4" aria-hidden="true" />
+            </span>
+            <span className="font-display text-xl font-bold text-ink tracking-tight">
               {strings.appName}
             </span>
-            {user?.name ? (
-              <p className="text-xs text-muted mt-0.5 truncate">{user.name}</p>
-            ) : null}
+            <GlassBadge>AI</GlassBadge>
+          </button>
+
+          {/* Desktop Center GlassTabs */}
+          <div className="hidden md:flex items-center">
+            <GlassTabs
+              aria-label="Primary navigation"
+              size="lg"
+              value={activeItem.id}
+              onValueChange={(id) => {
+                const target = navItems.find((n) => n.id === id);
+                if (target) navigate(target.path);
+              }}
+              highlightClassName="bg-accent text-accent-contrast"
+              options={navItems.map((item) => {
+                const Icon = item.icon;
+                return {
+                  value: item.id,
+                  label: item.label,
+                  icon: <Icon className="w-4 h-4" aria-hidden="true" />,
+                };
+              })}
+            />
           </div>
 
-          <nav className="flex flex-col gap-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <NavLink
-                  key={item.id}
-                  to={item.path}
-                  end={item.path === "/"}
-                  className={({ isActive }) =>
-                    `min-h-[44px] flex items-center gap-3 px-3 py-2.5 rounded-control text-sm font-medium transition-colors duration-fast ${
-                      isActive
-                        ? "bg-accent text-accent-contrast"
-                        : "text-muted hover:bg-surface-subtle hover:text-ink"
-                    }`
-                  }
-                >
-                  <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
-                  <span>{item.label}</span>
-                </NavLink>
-              );
-            })}
-          </nav>
+          {/* Right User Pill + Sign Out */}
+          <div className="flex items-center gap-2">
+            {user?.name ? (
+              <span className="hidden lg:inline-flex items-center h-10 px-3.5 rounded-full bg-surface border border-border text-xs font-medium text-muted backdrop-blur-md">
+                {user.name}
+              </span>
+            ) : null}
+            <GlassButton
+              material="clear"
+              size="md"
+              onClick={onSignOut}
+              aria-label={strings.nav.signOut}
+              className="w-10 !px-0"
+              title={strings.nav.signOut}
+            >
+              <LogOut className="w-4 h-4" aria-hidden="true" />
+            </GlassButton>
+          </div>
         </div>
-
-        <button
-          type="button"
-          onClick={onSignOut}
-          className="min-h-[44px] flex items-center gap-3 px-3 py-2.5 rounded-control text-sm font-medium text-muted hover:bg-surface-subtle hover:text-ink transition-colors duration-fast"
-        >
-          <LogOut className="w-5 h-5 shrink-0" aria-hidden="true" />
-          <span>{strings.nav.signOut}</span>
-        </button>
-      </aside>
+      </header>
 
       {/* Main Content */}
-      <main className="flex-1 md:pl-60 pb-20 md:pb-8">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <main className="flex-1 pb-24 md:pb-12">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
           {children}
         </div>
       </main>
 
-      {/* Mobile Bottom Navigation */}
+      {/* Mobile Floating Liquid Glass Bottom Dock */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-border flex items-center justify-around px-1 py-1"
+        className="md:hidden fixed bottom-3 inset-x-3 z-40 flex justify-center pointer-events-none"
       >
-        {navItems.slice(0, 5).map((item) => {
-          const Icon = item.icon;
-          return (
-            <NavLink
-              key={item.id}
-              to={item.path}
-              end={item.path === "/"}
-              className={({ isActive }) =>
-                `min-w-[44px] min-h-[44px] flex flex-col items-center justify-center gap-0.5 px-2 py-1 rounded-control text-[11px] font-medium ${
-                  isActive ? "text-accent" : "text-muted"
-                }`
-              }
-            >
-              <Icon className="w-5 h-5" aria-hidden="true" />
-              <span className="truncate max-w-[56px]">{item.label}</span>
-            </NavLink>
-          );
-        })}
+        <div className="pointer-events-auto">
+          <GlassButtonGroup
+            aria-label="Mobile navigation"
+            size="lg"
+            material="clear"
+          >
+            {navItems.slice(0, 5).map((item) => {
+              const Icon = item.icon;
+              const isActive = activeItem.id === item.id;
+              return (
+                <GlassButtonGroupItem
+                  key={item.id}
+                  onClick={() => navigate(item.path)}
+                  aria-label={item.label}
+                  className={isActive ? "text-accent font-semibold" : ""}
+                >
+                  <Icon className="w-4 h-4" aria-hidden="true" />
+                </GlassButtonGroupItem>
+              );
+            })}
+          </GlassButtonGroup>
+        </div>
       </nav>
     </div>
   );

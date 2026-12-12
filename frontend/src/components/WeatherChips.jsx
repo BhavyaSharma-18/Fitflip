@@ -1,12 +1,13 @@
 import React from "react";
-import { Chip } from "./Chip";
+import { GlassTabs } from "@/components/liquid-glass";
+import { Switch } from "@/components/liquid-glass/controls/Switch";
 import { strings } from "../content/strings";
 
 const BANDS = [
-  { id: "hot", label: strings.weather.hot },
-  { id: "warm", label: strings.weather.warm },
-  { id: "moderate", label: strings.weather.moderate },
-  { id: "cold", label: strings.weather.cold },
+  { value: "hot", label: strings.weather.hot },
+  { value: "warm", label: strings.weather.warm },
+  { value: "moderate", label: strings.weather.moderate },
+  { value: "cold", label: strings.weather.cold },
 ];
 
 export function WeatherChips({
@@ -19,20 +20,23 @@ export function WeatherChips({
 }) {
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap gap-2">
-        {BANDS.map((band) => (
-          <Chip
-            key={band.id}
-            selected={weather === band.id}
-            onClick={() => onWeatherChange(band.id)}
-          >
-            {band.label}
-          </Chip>
-        ))}
+      <div className="flex flex-wrap items-center gap-3">
+        <GlassTabs
+          aria-label="Weather condition"
+          size="md"
+          value={weather}
+          onValueChange={onWeatherChange}
+          highlightClassName="bg-accent text-accent-contrast"
+          options={BANDS}
+        />
         {onRainyChange ? (
-          <Chip selected={rainy} onClick={() => onRainyChange(!rainy)}>
-            {strings.weather.rainy}
-          </Chip>
+          <Switch
+            checked={rainy}
+            onChange={onRainyChange}
+            label={strings.weather.rainy}
+            color="#2563EB"
+            size="md"
+          />
         ) : null}
       </div>
       {onTempChange ? (
@@ -46,7 +50,7 @@ export function WeatherChips({
             value={tempC}
             onChange={(e) => onTempChange(e.target.value)}
             placeholder={strings.weather.tempPlaceholder}
-            className="min-h-[44px] w-28 px-3 py-2 rounded-control bg-surface text-ink border border-border text-sm"
+            className="min-h-[40px] w-28 px-3 py-1.5 rounded-full bg-white/70 dark:bg-white/10 backdrop-blur-md text-ink border border-border text-sm"
           />
         </div>
       ) : null}

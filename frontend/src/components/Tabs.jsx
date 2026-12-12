@@ -1,27 +1,20 @@
 import React from "react";
+import { GlassTabs } from "@/components/liquid-glass";
 
-export function Tabs({ tabs, activeId, onChange }) {
+export function Tabs({ tabs, activeId, onChange, ariaLabel = "Navigation tabs", size = "lg" }) {
+  const options = tabs.map((tab) => ({
+    value: tab.id,
+    label: tab.label,
+  }));
+
   return (
-    <div role="tablist" className="flex flex-wrap gap-2 border-b border-border pb-2">
-      {tabs.map((tab) => {
-        const selected = tab.id === activeId;
-        return (
-          <button
-            key={tab.id}
-            role="tab"
-            type="button"
-            aria-selected={selected}
-            onClick={() => onChange(tab.id)}
-            className={`min-h-[44px] px-4 py-2 rounded-control text-sm font-medium transition-colors duration-fast ${
-              selected
-                ? "bg-accent text-accent-contrast"
-                : "text-muted hover:bg-surface-subtle hover:text-ink"
-            }`}
-          >
-            {tab.label}
-          </button>
-        );
-      })}
-    </div>
+    <GlassTabs
+      aria-label={ariaLabel}
+      options={options}
+      value={activeId}
+      onValueChange={onChange}
+      size={size}
+      highlightClassName="bg-accent text-accent-contrast"
+    />
   );
 }

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CalendarDays, List, Trash2 } from "lucide-react";
+import { GlassTabs } from "@/components/liquid-glass";
 import {
   Button,
   CalendarView,
@@ -52,22 +53,17 @@ export function HistoryPage() {
           </p>
         </div>
 
-        <div className="flex gap-2">
-          <Button
-            variant={viewMode === "list" ? "primary" : "secondary"}
-            onClick={() => setViewMode("list")}
-          >
-            <List className="w-4 h-4" aria-hidden="true" />
-            List
-          </Button>
-          <Button
-            variant={viewMode === "calendar" ? "primary" : "secondary"}
-            onClick={() => setViewMode("calendar")}
-          >
-            <CalendarDays className="w-4 h-4" aria-hidden="true" />
-            Calendar
-          </Button>
-        </div>
+        <GlassTabs
+          aria-label="History view mode"
+          size="lg"
+          value={viewMode}
+          onValueChange={setViewMode}
+          highlightClassName="bg-accent text-accent-contrast"
+          options={[
+            { value: "list", label: "List", icon: <List className="w-4 h-4" aria-hidden="true" /> },
+            { value: "calendar", label: "Calendar", icon: <CalendarDays className="w-4 h-4" aria-hidden="true" /> },
+          ]}
+        />
       </header>
 
       {insights ? (

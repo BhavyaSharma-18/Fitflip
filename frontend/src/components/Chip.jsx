@@ -10,10 +10,10 @@ export function Chip({
   ...props
 }) {
   const base =
-    "inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-pill text-sm font-medium border transition-colors duration-fast ease-out";
+    "inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-pill text-sm font-medium border backdrop-blur-md transition-all duration-fast ease-out";
   const stateClass = selected
-    ? "bg-accent text-accent-contrast border-accent"
-    : "bg-surface text-ink border-border hover:bg-surface-subtle";
+    ? "bg-accent text-accent-contrast border-accent shadow-sm"
+    : "bg-white/60 dark:bg-white/10 text-ink border-border hover:bg-white/85 dark:hover:bg-white/15";
 
   if (onClick) {
     return (

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { KeyRound, PlusCircle, Shirt, Sparkles } from "lucide-react";
 import { Button, Card, EmptyState, OutfitCard, WeatherChips } from "../../components";
+import { GlassCard } from "@/components/liquid-glass";
 import { apiRequest } from "../../api/client";
 import { strings } from "../../content/strings";
 import { useAuth } from "../auth/AuthContext";
@@ -90,10 +91,12 @@ export function DashboardPage() {
         </Card>
       </div>
 
-      <Card className="flex flex-col gap-3">
-        <h2 className="text-lg font-medium text-ink">Today&apos;s weather</h2>
-        <WeatherChips weather={weather} onWeatherChange={setWeather} />
-      </Card>
+      <div className="relative rounded-card overflow-hidden p-4 sm:p-6 bg-gradient-to-br from-[#DBEAFE] via-[#EDE9FE] to-[#E0F2FE] dark:from-[#172554] dark:via-[#1E1B4B] dark:to-[#0F172A] border border-border">
+        <GlassCard className="rounded-card p-4 sm:p-5 flex flex-col gap-3">
+          <h2 className="text-lg font-semibold text-ink">Today&apos;s weather</h2>
+          <WeatherChips weather={weather} onWeatherChange={setWeather} />
+        </GlassCard>
+      </div>
 
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-medium text-ink">

@@ -1,6 +1,7 @@
 """Idempotent demo account seeder with garments, preferences, AI settings, and wear history."""
 from datetime import timedelta
 from io import BytesIO
+from pathlib import Path
 
 from django.db import transaction
 from django.utils import timezone
@@ -173,6 +174,18 @@ _DEMO_GARMENTS = [
 ]
 
 
+DEMO_ASSETS_DIR = Path(__file__).resolve().parent / "demo_assets"
+
+
+def _load_demo_image_bytes(spec: dict) -> bytes:
+    """Load real bundled garment photo from demo_assets, falling back to silhouette card."""
+    slug = spec["name"].lower().replace(" ", "_").replace("-", "_")
+    asset_path = DEMO_ASSETS_DIR / f"{slug}.jpg"
+    if asset_path.exists():
+        return asset_path.read_bytes()
+    return _render_garment_card_jpeg(spec["color_hex"], spec["slot"])
+
+
 def _render_garment_card_jpeg(hex_color: str, slot: str) -> bytes:
     """Generate a clean editorial garment silhouette JPEG for demo items."""
     img = Image.new("RGB", (600, 800), (243, 237, 228))
@@ -251,7 +264,7 @@ def seed_demo_account() -> User:
     if not Clothing.objects.filter(user=user).exists():
         created_items: list[Clothing] = []
         for idx, spec in enumerate(_DEMO_GARMENTS):
-            jpeg_bytes = _render_garment_card_jpeg(spec["color_hex"], spec["slot"])
+            jpeg_bytes = _load_demo_image_bytes(spec)
             rel_path = save_user_image(user.user_id, jpeg_bytes)
             item = Clothing.objects.create(
                 user=user,
