@@ -1,6 +1,5 @@
 import React from "react";
 import { Sparkles } from "lucide-react";
-import { GlassBadge } from "@/components/liquid-glass";
 import { Card } from "../../components";
 import { strings } from "../../content/strings";
 
@@ -16,7 +15,6 @@ export function AuthLayout({ title, subtitle, children }) {
             <p className="font-display text-3xl font-bold text-ink tracking-tight">
               {strings.appName}
             </p>
-            <GlassBadge>AI</GlassBadge>
           </div>
           <p className="text-sm text-muted">{strings.tagline}</p>
         </div>

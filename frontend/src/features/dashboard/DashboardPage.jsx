@@ -93,7 +93,7 @@ export function DashboardPage() {
 
       <div className="relative rounded-card overflow-hidden p-4 sm:p-6 bg-gradient-to-br from-[#DBEAFE] via-[#EDE9FE] to-[#E0F2FE] dark:from-[#172554] dark:via-[#1E1B4B] dark:to-[#0F172A] border border-border">
         <GlassCard className="rounded-card p-4 sm:p-5 flex flex-col gap-3">
-          <h2 className="text-lg font-semibold text-ink">Today&apos;s weather</h2>
+          <h2 className="text-lg font-medium text-ink">{strings.dashboard.weatherTitle}</h2>
           <WeatherChips weather={weather} onWeatherChange={setWeather} />
         </GlassCard>
       </div>

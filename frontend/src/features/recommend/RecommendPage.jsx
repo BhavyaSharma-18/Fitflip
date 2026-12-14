@@ -5,14 +5,16 @@ import { RefreshCw, Shirt, Sparkles } from "lucide-react";
 import {
   Button,
   Card,
+  Chip,
   EmptyState,
   OutfitCard,
   Skeleton,
   Toast,
   WeatherChips,
 } from "../../components";
-import { GlassActionButton, GlassTabs } from "@/components/liquid-glass";
+import { GlassActionButton } from "@/components/liquid-glass";
 import { apiRequest } from "../../api/client";
+import { strings } from "../../content/strings";
 
 const OCCASIONS = ["Casual", "College", "Office", "Party", "Formal", "Sports"];
 
@@ -65,7 +67,7 @@ export function RecommendPage() {
         body: JSON.stringify({ outfit_id: outfitId }),
       });
       queryClient.invalidateQueries({ queryKey: ["outfits"] });
-      setToast({ tone: "success", message: "Outfit saved." });
+      setToast({ tone: "success", message: strings.recommend.outfitSaved });
     } catch (err) {
       setToast({ tone: "danger", message: err.message });
     } finally {
@@ -88,7 +90,7 @@ export function RecommendPage() {
       queryClient.invalidateQueries({ queryKey: ["history"] });
       queryClient.invalidateQueries({ queryKey: ["history-insights"] });
       queryClient.invalidateQueries({ queryKey: ["clothes"] });
-      setToast({ tone: "success", message: "Logged as worn today!" });
+      setToast({ tone: "success", message: strings.recommend.outfitWorn });
     } catch (err) {
       setToast({ tone: "danger", message: err.message });
     } finally {
@@ -108,10 +110,8 @@ export function RecommendPage() {
     <div className="flex flex-col gap-6">
       <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-medium text-ink">Outfit Recommendations</h1>
-          <p className="text-sm text-muted mt-1">
-            Ranked locally from your wardrobe descriptions, colour harmony, weather, and wear history.
-          </p>
+          <h1 className="text-3xl font-medium text-ink">{strings.recommend.title}</h1>
+          <p className="text-sm text-muted mt-1">{strings.recommend.subtitle}</p>
         </div>
         {outfits.length > 0 ? (
           <GlassActionButton
@@ -133,24 +133,25 @@ export function RecommendPage() {
 
       <Card className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
-          <span className="text-sm font-medium text-ink">Occasion</span>
-          <div className="overflow-x-auto pb-1">
-            <GlassTabs
-              aria-label="Occasion"
-              size="md"
-              value={occasion}
-              onValueChange={(occ) => {
-                setOccasion(occ);
-                setExcluded([]);
-              }}
-              highlightClassName="bg-accent text-accent-contrast"
-              options={OCCASIONS.map((occ) => ({ value: occ, label: occ }))}
-            />
+          <span className="text-sm font-medium text-ink">{strings.recommend.occasionLabel}</span>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Occasion">
+            {OCCASIONS.map((occ) => (
+              <Chip
+                key={occ}
+                selected={occasion === occ}
+                onClick={() => {
+                  setOccasion(occ);
+                  setExcluded([]);
+                }}
+              >
+                {occ}
+              </Chip>
+            ))}
           </div>
         </div>
 
         <div className="flex flex-col gap-2">
-          <span className="text-sm font-medium text-ink">Weather</span>
+          <span className="text-sm font-medium text-ink">{strings.recommend.weatherLabel}</span>
           <WeatherChips
             weather={weather}
             onWeatherChange={(w) => {
@@ -179,18 +180,18 @@ export function RecommendPage() {
       ) : outfits.length === 0 ? (
         <EmptyState
           icon={Shirt}
-          title="Cannot build an outfit yet"
-          description={missingMsg || "Add more items or try clearing your regenerate exclusions."}
+          title={strings.recommend.emptyTitle}
+          description={missingMsg || strings.recommend.emptyDescription}
           action={
             excluded.length > 0 ? (
               <Button variant="secondary" onClick={() => setExcluded([])}>
-                Show all combinations
+                {strings.recommend.showAllBtn}
               </Button>
             ) : (
               <Link to="/upload">
                 <Button variant="primary">
                   <Sparkles className="w-4 h-4" aria-hidden="true" />
-                  Add missing item
+                  {strings.recommend.addMissingBtn}
                 </Button>
               </Link>
             )

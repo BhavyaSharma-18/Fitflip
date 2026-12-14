@@ -13,6 +13,7 @@ import {
   Toast,
 } from "../../components";
 import { Switch } from "@/components/liquid-glass/controls/Switch";
+import { GlassSelect } from "@/components/liquid-glass/glass-select";
 import { apiRequest } from "../../api/client";
 import { strings } from "../../content/strings";
 import { useAuth } from "../auth/AuthContext";
@@ -289,7 +290,7 @@ export function ProfilePage() {
                     selected={styles.includes(tag)}
                     onClick={() => toggleStyle(tag)}
                   >
-                    {tag}
+                    {tag.charAt(0).toUpperCase() + tag.slice(1)}
                   </Chip>
                 ))}
               </div>
@@ -319,23 +320,22 @@ export function ProfilePage() {
           </p>
 
           <form onSubmit={handleSaveAi} className="flex flex-col gap-4">
-            <FormField id="ai-provider" label={strings.profile.providerLabel}>
-              <select
-                id="ai-provider"
-                value={provider}
-                onChange={(e) => {
-                  const next = e.target.value;
-                  setProvider(next);
-                  setModel(PROVIDER_DEFAULTS[next] || "");
-                }}
-                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-control bg-surface text-ink border border-border text-sm"
-              >
-                <option value="gemini">Google Gemini</option>
-                <option value="claude">Anthropic Claude</option>
-                <option value="openai">OpenAI</option>
-                <option value="fake">Demo / Offline Provider</option>
-              </select>
-            </FormField>
+            <GlassSelect
+              label={strings.profile.providerLabel}
+              value={provider}
+              onValueChange={(next) => {
+                if (!next) return;
+                setProvider(next);
+                setModel(PROVIDER_DEFAULTS[next] || "");
+              }}
+              options={[
+                { value: "gemini", label: "Google Gemini" },
+                { value: "claude", label: "Anthropic Claude" },
+                { value: "openai", label: "OpenAI" },
+                { value: "fake", label: "Demo / Offline Provider" },
+              ]}
+              className="!w-full"
+            />
 
             <FormField
               id="ai-model"

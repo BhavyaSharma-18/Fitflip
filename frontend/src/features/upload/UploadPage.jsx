@@ -10,6 +10,7 @@ import {
   FormField,
   Toast,
 } from "../../components";
+import { GlassSelect } from "@/components/liquid-glass/glass-select";
 import { apiRequest } from "../../api/client";
 import { strings } from "../../content/strings";
 
@@ -117,7 +118,7 @@ export function UploadPage() {
       });
       setEditItem(saved);
       queryClient.invalidateQueries({ queryKey: ["clothes"] });
-      setToast({ tone: "success", message: "Item saved to your wardrobe." });
+      setToast({ tone: "success", message: strings.upload.itemSaved });
       if (queue.length <= 1) {
         setTimeout(() => navigate("/wardrobe"), 600);
       }
@@ -131,10 +132,8 @@ export function UploadPage() {
   return (
     <div className="flex flex-col gap-6">
       <header>
-        <h1 className="text-3xl font-medium text-ink">Add Clothing</h1>
-        <p className="text-sm text-muted mt-1">
-          Upload up to 10 photos (JPG, PNG, WEBP up to 5 MB). Each photo is described once.
-        </p>
+        <h1 className="text-3xl font-medium text-ink">{strings.upload.title}</h1>
+        <p className="text-sm text-muted mt-1">{strings.upload.subtitle}</p>
       </header>
 
       {missingKey ? (
@@ -162,15 +161,15 @@ export function UploadPage() {
         </div>
         <div className="text-center">
           <p className="text-sm font-medium text-ink">
-            Choose from camera or gallery
+            {strings.upload.dropTitle}
           </p>
           <p className="text-xs text-muted mt-1">
-            Select 1 photo for quick review or up to 10 for bulk upload
+            {strings.upload.dropSubtitle}
           </p>
         </div>
         <label className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-control bg-accent text-accent-contrast text-sm font-medium cursor-pointer hover:opacity-90">
           <Upload className="w-4 h-4" aria-hidden="true" />
-          <span>{uploading ? "Uploading…" : "Select photo(s)"}</span>
+          <span>{uploading ? strings.upload.uploadingBtn : strings.upload.selectPhotosBtn}</span>
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp"
@@ -258,20 +257,18 @@ export function UploadPage() {
               required
             />
 
-            <FormField id="upload-category" label="Category" required>
-              <select
-                id="upload-category"
-                value={editItem.category}
-                onChange={(e) => setEditItem({ ...editItem, category: e.target.value })}
-                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-control bg-surface text-ink border border-border text-sm"
-              >
-                {CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-              </select>
-            </FormField>
+            <GlassSelect
+              label="Category"
+              value={editItem.category}
+              onValueChange={(next) => {
+                if (next) setEditItem({ ...editItem, category: next });
+              }}
+              options={CATEGORIES.map((cat) => ({
+                value: cat,
+                label: cat.charAt(0).toUpperCase() + cat.slice(1),
+              }))}
+              className="!w-full"
+            />
 
             <div className="grid grid-cols-2 gap-3">
               <FormField
@@ -316,7 +313,7 @@ export function UploadPage() {
                     selected={(editItem.season || []).includes(s)}
                     onClick={() => toggleArrayField("season", s)}
                   >
-                    {s}
+                    {s.charAt(0).toUpperCase() + s.slice(1)}
                   </Chip>
                 ))}
               </div>
@@ -331,7 +328,7 @@ export function UploadPage() {
 
             <div className="flex justify-end gap-3 pt-2">
               <Button type="submit" loading={saving}>
-                Confirm &amp; save item
+                {strings.upload.saveItemBtn}
               </Button>
             </div>
           </form>

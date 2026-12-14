@@ -12,6 +12,7 @@ import {
   Toast,
 } from "../../components";
 import { apiRequest } from "../../api/client";
+import { strings } from "../../content/strings";
 
 export function HistoryPage() {
   const queryClient = useQueryClient();
@@ -34,7 +35,7 @@ export function HistoryPage() {
       queryClient.invalidateQueries({ queryKey: ["history"] });
       queryClient.invalidateQueries({ queryKey: ["history-insights"] });
       queryClient.invalidateQueries({ queryKey: ["clothes"] });
-      setToast({ tone: "info", message: "History entry removed and wear counts updated." });
+      setToast({ tone: "info", message: strings.history.entryRemoved });
     } catch (err) {
       setToast({ tone: "danger", message: err.message });
     }
@@ -47,10 +48,8 @@ export function HistoryPage() {
     <div className="flex flex-col gap-6">
       <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-medium text-ink">Outfit History &amp; Insights</h1>
-          <p className="text-sm text-muted mt-1">
-            Track what you wear and keep your whole wardrobe in rotation.
-          </p>
+          <h1 className="text-3xl font-medium text-ink">{strings.history.title}</h1>
+          <p className="text-sm text-muted mt-1">{strings.history.subtitle}</p>
         </div>
 
         <GlassTabs
@@ -111,8 +110,8 @@ export function HistoryPage() {
       ) : entries.length === 0 ? (
         <EmptyState
           icon={CalendarDays}
-          title="No worn outfits logged yet"
-          description="Mark an outfit as worn from Outfit Recommendations to start tracking."
+          title={strings.history.emptyTitle}
+          description={strings.history.emptyDescription}
         />
       ) : viewMode === "calendar" ? (
         <CalendarView entries={entries} />

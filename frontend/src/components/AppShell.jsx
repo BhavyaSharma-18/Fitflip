@@ -2,7 +2,6 @@ import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { LogOut, Sparkles } from "lucide-react";
 import {
-  GlassBadge,
   GlassButton,
   GlassButtonGroup,
   GlassButtonGroupItem,
@@ -28,7 +27,7 @@ export function AppShell({ user, onSignOut, children }) {
       {/* Top Floating Liquid Glass Navigation Bar */}
       <header className="sticky top-0 z-40 px-4 sm:px-6 pt-3 pb-2">
         <div className="max-w-[1280px] mx-auto flex items-center justify-between gap-3">
-          {/* Brand + AI Badge */}
+          {/* Brand */}
           <button
             type="button"
             onClick={() => navigate("/")}
@@ -40,7 +39,6 @@ export function AppShell({ user, onSignOut, children }) {
             <span className="font-display text-xl font-bold text-ink tracking-tight">
               {strings.appName}
             </span>
-            <GlassBadge>AI</GlassBadge>
           </button>
 
           {/* Desktop Center GlassTabs */}

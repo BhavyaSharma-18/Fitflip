@@ -12,7 +12,9 @@ import {
   Skeleton,
   Toast,
 } from "../../components";
+import { GlassSelect } from "@/components/liquid-glass/glass-select";
 import { apiRequest } from "../../api/client";
+import { strings } from "../../content/strings";
 
 const CATEGORIES = [
   "T-shirt", "shirt", "kurta", "sweater", "hoodie", "jacket",
@@ -63,7 +65,7 @@ export function WardrobePage() {
       });
       setSelected(updated);
       queryClient.invalidateQueries({ queryKey: ["clothes"] });
-      setToast({ tone: "success", message: "Item updated." });
+      setToast({ tone: "success", message: strings.wardrobe.itemUpdated });
     } catch (err) {
       setToast({ tone: "danger", message: err.message });
     } finally {
@@ -77,7 +79,7 @@ export function WardrobePage() {
       await apiRequest(`clothes/${selected.clothing_id}`, { method: "DELETE" });
       setSelected(null);
       queryClient.invalidateQueries({ queryKey: ["clothes"] });
-      setToast({ tone: "info", message: "Item removed from wardrobe." });
+      setToast({ tone: "info", message: strings.wardrobe.itemRemoved });
     } catch (err) {
       setToast({ tone: "danger", message: err.message });
     }
@@ -92,7 +94,7 @@ export function WardrobePage() {
       });
       setSelected(updated);
       queryClient.invalidateQueries({ queryKey: ["clothes"] });
-      setToast({ tone: "success", message: "Item re-described." });
+      setToast({ tone: "success", message: strings.wardrobe.itemRedescribed });
     } catch (err) {
       setToast({ tone: "danger", message: err.message });
     } finally {
@@ -106,7 +108,7 @@ export function WardrobePage() {
     <div className="flex flex-col gap-6">
       <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-medium text-ink">My Wardrobe</h1>
+          <h1 className="text-3xl font-medium text-ink">{strings.wardrobe.title}</h1>
           <p className="text-sm text-muted mt-1">
             {items.length} item{items.length === 1 ? "" : "s"}
           </p>
@@ -114,7 +116,7 @@ export function WardrobePage() {
         <Link to="/upload">
           <Button variant="primary">
             <PlusCircle className="w-4 h-4" aria-hidden="true" />
-            Add item
+            {strings.wardrobe.addItemCta}
           </Button>
         </Link>
       </header>
@@ -128,7 +130,7 @@ export function WardrobePage() {
           <input
             type="search"
             aria-label="Search wardrobe"
-            placeholder="Search by name, colour, or description…"
+            placeholder={strings.wardrobe.searchPlaceholder}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             className="min-h-[44px] w-full pl-10 pr-4 py-2 rounded-control bg-surface text-ink border border-border text-sm"
@@ -137,7 +139,7 @@ export function WardrobePage() {
 
         <div className="flex flex-wrap gap-2">
           <Chip selected={!category} onClick={() => setCategory("")}>
-            All categories
+            {strings.wardrobe.allCategories}
           </Chip>
           {CATEGORIES.slice(0, 8).map((cat) => (
             <Chip
@@ -145,14 +147,14 @@ export function WardrobePage() {
               selected={category === cat}
               onClick={() => setCategory(category === cat ? "" : cat)}
             >
-              {cat}
+              {cat.charAt(0).toUpperCase() + cat.slice(1)}
             </Chip>
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Chip selected={!occasion} onClick={() => setOccasion("")}>
-            All occasions
+            {strings.wardrobe.allOccasions}
           </Chip>
           {OCCASIONS.map((occ) => (
             <Chip
@@ -163,20 +165,21 @@ export function WardrobePage() {
               {occ}
             </Chip>
           ))}
-          <select
-            aria-label="Filter by season"
-            value={season}
-            onChange={(e) => setSeason(e.target.value)}
-            className="min-h-[36px] px-3 rounded-pill bg-surface text-ink border border-border text-sm"
-          >
-            <option value="">All seasons</option>
-            <option value="summer">Summer</option>
-            <option value="winter">Winter</option>
-            <option value="monsoon">Monsoon</option>
-            <option value="spring">Spring</option>
-            <option value="autumn">Autumn</option>
-            <option value="all-season">All-season</option>
-          </select>
+          <GlassSelect
+            label={<span className="sr-only">Filter by season</span>}
+            value={season || "all"}
+            onValueChange={(next) => setSeason(next === "all" || !next ? "" : next)}
+            options={[
+              { value: "all", label: "All seasons" },
+              { value: "summer", label: "Summer" },
+              { value: "winter", label: "Winter" },
+              { value: "monsoon", label: "Monsoon" },
+              { value: "spring", label: "Spring" },
+              { value: "autumn", label: "Autumn" },
+              { value: "all-season", label: "All-season" },
+            ]}
+            className="!w-44 !gap-0"
+          />
         </div>
       </div>
 
@@ -189,11 +192,11 @@ export function WardrobePage() {
       ) : items.length === 0 ? (
         <EmptyState
           icon={Shirt}
-          title="No items match your view"
-          description="Add a garment photo to start building your digital wardrobe."
+          title={strings.wardrobe.emptyTitle}
+          description={strings.wardrobe.emptyDescription}
           action={
             <Link to="/upload">
-              <Button variant="primary">Add clothing item</Button>
+              <Button variant="primary">{strings.wardrobe.addItemCta}</Button>
             </Link>
           }
         />
@@ -231,20 +234,18 @@ export function WardrobePage() {
               onChange={(e) => setSelected({ ...selected, name: e.target.value })}
             />
 
-            <FormField id="drawer-category" label="Category">
-              <select
-                id="drawer-category"
-                value={selected.category}
-                onChange={(e) => setSelected({ ...selected, category: e.target.value })}
-                className="min-h-[44px] w-full px-3 py-2 rounded-control bg-surface text-ink border border-border text-sm"
-              >
-                {CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-              </select>
-            </FormField>
+            <GlassSelect
+              label="Category"
+              value={selected.category}
+              onValueChange={(next) => {
+                if (next) setSelected({ ...selected, category: next });
+              }}
+              options={CATEGORIES.map((cat) => ({
+                value: cat,
+                label: cat.charAt(0).toUpperCase() + cat.slice(1),
+              }))}
+              className="!w-full"
+            />
 
             <FormField
               id="drawer-color"
