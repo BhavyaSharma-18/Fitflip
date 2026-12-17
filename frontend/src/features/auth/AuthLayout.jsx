@@ -1,11 +1,30 @@
 import React from "react";
-import { Sparkles } from "lucide-react";
+import { Moon, Sparkles, Sun } from "lucide-react";
+import { GlassButton } from "@/components/liquid-glass";
 import { Card } from "../../components";
 import { strings } from "../../content/strings";
+import { useTheme } from "../../design/ThemeContext";
 
 export function AuthLayout({ title, subtitle, children }) {
+  const { theme, toggleTheme } = useTheme();
   return (
-    <div className="min-h-screen text-ink flex flex-col items-center justify-center px-4 py-10">
+    <div className="min-h-screen text-ink flex flex-col items-center justify-center px-4 py-10 relative">
+      <div className="fixed top-4 right-4 z-40">
+        <GlassButton
+          material="clear"
+          size="md"
+          onClick={toggleTheme}
+          aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          className="w-10 !px-0"
+          title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+        >
+          {theme === "dark" ? (
+            <Sun className="w-4 h-4" aria-hidden="true" />
+          ) : (
+            <Moon className="w-4 h-4" aria-hidden="true" />
+          )}
+        </GlassButton>
+      </div>
       <div className="w-full max-w-md flex flex-col gap-6">
         <div className="flex flex-col items-center text-center gap-2">
           <div className="inline-flex items-center gap-2.5">

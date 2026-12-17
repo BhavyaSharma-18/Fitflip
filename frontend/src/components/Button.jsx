@@ -7,8 +7,8 @@ const VARIANT_CONFIG = {
     className: "bg-accent text-accent-contrast",
   },
   secondary: {
-    material: "clear",
-    className: "text-ink",
+    material: "tinted",
+    className: "bg-surface-subtle text-ink border border-border",
   },
   ghost: {
     material: "clear",
@@ -37,7 +37,7 @@ export function Button({
       material={cfg.material}
       size={size}
       disabled={disabled || loading}
-      className={`min-h-[44px] ${cfg.className} ${className}`}
+      className={`${cfg.className} ${className}`}
       {...props}
     >
       {loading ? (

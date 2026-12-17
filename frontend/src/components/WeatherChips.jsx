@@ -1,6 +1,7 @@
 import React from "react";
 import { GlassTabs } from "@/components/liquid-glass";
 import { Switch } from "@/components/liquid-glass/controls/Switch";
+import { GlassInput } from "@/components/liquid-glass/glass-input";
 import { strings } from "../content/strings";
 
 const BANDS = [
@@ -44,13 +45,14 @@ export function WeatherChips({
           <label htmlFor="weather-temp-c" className="text-xs font-medium text-muted whitespace-nowrap">
             {strings.weather.tempLabel}
           </label>
-          <input
+          <GlassInput
             id="weather-temp-c"
+            size="md"
             type="number"
             value={tempC}
-            onChange={(e) => onTempChange(e.target.value)}
+            onValueChange={onTempChange}
             placeholder={strings.weather.tempPlaceholder}
-            className="min-h-[40px] w-28 px-3 py-1.5 rounded-full bg-white/70 dark:bg-white/10 backdrop-blur-md text-ink border border-border text-sm"
+            className="!w-32"
           />
         </div>
       ) : null}

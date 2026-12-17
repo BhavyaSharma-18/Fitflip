@@ -1,6 +1,6 @@
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { LogOut, Sparkles } from "lucide-react";
+import { LogOut, Moon, Sparkles, Sun } from "lucide-react";
 import {
   GlassButton,
   GlassButtonGroup,
@@ -9,10 +9,12 @@ import {
 } from "@/components/liquid-glass";
 import { NAV_ITEMS } from "../config/features";
 import { strings } from "../content/strings";
+import { useTheme } from "../design/ThemeContext";
 
 export function AppShell({ user, onSignOut, children }) {
   const location = useLocation();
   const navigate = useNavigate();
+  const { theme, toggleTheme } = useTheme();
   const navItems = NAV_ITEMS.filter((item) => item.showInNav);
 
   const activeItem =
@@ -63,13 +65,27 @@ export function AppShell({ user, onSignOut, children }) {
             />
           </div>
 
-          {/* Right User Pill + Sign Out */}
+          {/* Right User Pill + Theme Toggle + Sign Out */}
           <div className="flex items-center gap-2">
             {user?.name ? (
               <span className="hidden lg:inline-flex items-center h-10 px-3.5 rounded-full bg-surface border border-border text-xs font-medium text-muted backdrop-blur-md">
                 {user.name}
               </span>
             ) : null}
+            <GlassButton
+              material="clear"
+              size="md"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+              className="w-10 !px-0"
+              title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            >
+              {theme === "dark" ? (
+                <Sun className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Moon className="w-4 h-4" aria-hidden="true" />
+              )}
+            </GlassButton>
             <GlassButton
               material="clear"
               size="md"

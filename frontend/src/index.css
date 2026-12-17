@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @import "./design/tokens.css";
 
 @theme {
@@ -54,11 +55,10 @@
   --ring: var(--ff-accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --popover: #141926;
-    --popover-foreground: #f4f7fc;
-  }
+:root.dark,
+:root[data-theme="dark"] {
+  --popover: #141926;
+  --popover-foreground: #f4f7fc;
 }
 
 @layer base {
@@ -71,6 +71,13 @@
     background-attachment: fixed;
     color: var(--ff-ink);
     font-family: var(--ff-font-sans);
+  }
+
+  html.dark, html.dark body {
+    background-image:
+      radial-gradient(60% 45% at 10% 0%, rgba(37, 99, 235, 0.22), transparent 70%),
+      radial-gradient(50% 45% at 92% 8%, rgba(139, 92, 246, 0.18), transparent 70%),
+      radial-gradient(45% 40% at 50% 95%, rgba(14, 165, 233, 0.14), transparent 70%);
   }
 
   h1, h2, h3, h4 {

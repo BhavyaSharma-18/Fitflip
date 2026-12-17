@@ -10,6 +10,7 @@ import {
   FormField,
   Toast,
 } from "../../components";
+import { GlassButton } from "@/components/liquid-glass";
 import { GlassSelect } from "@/components/liquid-glass/glass-select";
 import { apiRequest } from "../../api/client";
 import { strings } from "../../content/strings";
@@ -167,18 +168,25 @@ export function UploadPage() {
             {strings.upload.dropSubtitle}
           </p>
         </div>
-        <label className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-control bg-accent text-accent-contrast text-sm font-medium cursor-pointer hover:opacity-90">
-          <Upload className="w-4 h-4" aria-hidden="true" />
-          <span>{uploading ? strings.upload.uploadingBtn : strings.upload.selectPhotosBtn}</span>
-          <input
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            multiple
-            disabled={uploading}
-            onChange={handleFilesSelected}
-            className="sr-only"
-          />
-        </label>
+        <GlassButton
+          asChild
+          material="tinted"
+          size="lg"
+          className="bg-accent text-accent-contrast cursor-pointer"
+        >
+          <label>
+            <Upload className="w-4 h-4" aria-hidden="true" />
+            <span>{uploading ? strings.upload.uploadingBtn : strings.upload.selectPhotosBtn}</span>
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              disabled={uploading}
+              onChange={handleFilesSelected}
+              className="sr-only"
+            />
+          </label>
+        </GlassButton>
       </Card>
 
       {queue.length > 0 ? (

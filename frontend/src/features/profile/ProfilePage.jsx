@@ -13,6 +13,7 @@ import {
   Toast,
 } from "../../components";
 import { Switch } from "@/components/liquid-glass/controls/Switch";
+import { GlassInput } from "@/components/liquid-glass/glass-input";
 import { GlassSelect } from "@/components/liquid-glass/glass-select";
 import { apiRequest } from "../../api/client";
 import { strings } from "../../content/strings";
@@ -349,14 +350,15 @@ export function ProfilePage() {
                 <label htmlFor="ai-api-key" className="text-sm font-medium text-ink">
                   {strings.profile.apiKeyLabel}
                 </label>
-                <div className="flex gap-2">
-                  <input
+                <div className="flex gap-2 items-center">
+                  <GlassInput
                     id="ai-api-key"
+                    size="lg"
                     type={showKey ? "text" : "password"}
                     value={apiKey}
-                    onChange={(e) => setApiKey(e.target.value)}
+                    onValueChange={setApiKey}
                     placeholder={strings.profile.apiKeyPlaceholder}
-                    className="min-h-[44px] flex-1 px-3.5 py-2.5 rounded-control bg-surface text-ink border border-border text-sm"
+                    className="flex-1 !w-auto"
                   />
                   <Button
                     variant="secondary"

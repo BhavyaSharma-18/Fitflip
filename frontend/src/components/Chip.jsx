@@ -1,5 +1,6 @@
 import React from "react";
 import { X } from "lucide-react";
+import { GlassButton } from "@/components/liquid-glass";
 
 export function Chip({
   children,
@@ -9,25 +10,27 @@ export function Chip({
   className = "",
   ...props
 }) {
+  if (onClick) {
+    return (
+      <GlassButton
+        type="button"
+        size="md"
+        material={selected ? "tinted" : "clear"}
+        onClick={onClick}
+        aria-pressed={selected}
+        className={`${selected ? "bg-accent text-accent-contrast" : "text-ink"} ${className}`}
+        {...props}
+      >
+        {children}
+      </GlassButton>
+    );
+  }
+
   const base =
     "inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-pill text-sm font-medium border backdrop-blur-md transition-all duration-fast ease-out";
   const stateClass = selected
     ? "bg-accent text-accent-contrast border-accent shadow-sm"
     : "bg-white/60 dark:bg-white/10 text-ink border-border hover:bg-white/85 dark:hover:bg-white/15";
-
-  if (onClick) {
-    return (
-      <button
-        type="button"
-        onClick={onClick}
-        aria-pressed={selected}
-        className={`${base} ${stateClass} ${className}`}
-        {...props}
-      >
-        {children}
-      </button>
-    );
-  }
 
   return (
     <span className={`${base} ${stateClass} ${className}`} {...props}>

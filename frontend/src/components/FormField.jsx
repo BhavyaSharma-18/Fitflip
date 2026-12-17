@@ -1,4 +1,5 @@
 import React from "react";
+import { GlassInput } from "@/components/liquid-glass/glass-input";
 
 export function FormField({
   id,
@@ -8,10 +9,19 @@ export function FormField({
   required = false,
   className = "",
   children,
+  onChange,
+  onValueChange,
   ...inputProps
 }) {
   const errorId = error ? `${id}-error` : undefined;
   const helperId = helper ? `${id}-helper` : undefined;
+
+  const handleValueChange = (nextVal) => {
+    if (onValueChange) onValueChange(nextVal);
+    if (onChange) {
+      onChange({ target: { value: nextVal, id, name: inputProps.name } });
+    }
+  };
 
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
@@ -24,14 +34,14 @@ export function FormField({
       {children ? (
         children
       ) : (
-        <input
+        <GlassInput
           id={id}
+          size="lg"
           required={required}
           aria-invalid={Boolean(error)}
           aria-describedby={[errorId, helperId].filter(Boolean).join(" ") || undefined}
-          className={`min-h-[44px] w-full px-3.5 py-2.5 rounded-control bg-white/70 dark:bg-white/10 backdrop-blur-md text-ink border text-sm placeholder:text-muted transition-colors duration-fast ${
-            error ? "border-danger" : "border-border focus:border-accent"
-          }`}
+          onValueChange={handleValueChange}
+          className={`!w-full ${error ? "!border-danger" : ""}`}
           {...inputProps}
         />
       )}

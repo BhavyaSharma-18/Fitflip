@@ -12,6 +12,7 @@ import {
   Skeleton,
   Toast,
 } from "../../components";
+import { GlassInput } from "@/components/liquid-glass/glass-input";
 import { GlassSelect } from "@/components/liquid-glass/glass-select";
 import { apiRequest } from "../../api/client";
 import { strings } from "../../content/strings";
@@ -122,20 +123,17 @@ export function WardrobePage() {
       </header>
 
       <div className="flex flex-col gap-3">
-        <div className="relative max-w-md">
-          <Search
-            className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2"
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            aria-label="Search wardrobe"
-            placeholder={strings.wardrobe.searchPlaceholder}
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            className="min-h-[44px] w-full pl-10 pr-4 py-2 rounded-control bg-surface text-ink border border-border text-sm"
-          />
-        </div>
+        <GlassInput
+          type="search"
+          size="lg"
+          start={<Search className="w-4 h-4" aria-hidden="true" />}
+          aria-label="Search wardrobe"
+          placeholder={strings.wardrobe.searchPlaceholder}
+          value={q}
+          onValueChange={setQ}
+          clearable
+          className="!w-full max-w-md"
+        />
 
         <div className="flex flex-wrap gap-2">
           <Chip selected={!category} onClick={() => setCategory("")}>
